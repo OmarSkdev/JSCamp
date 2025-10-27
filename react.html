@@ -17,16 +17,47 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script type="text/babel">
         // componente de React
-        function Saludar({nombre, color}){
+        /* function Saludar({nombre, color}){
             return <h2 style={{ color: color}}>Hola, { nombre}</h2>
+        } */
+        
+
+        function JobCard({ data, titulo, empresa, ubicacion, descripcion}) {
+
+            function handleClick() {
+                alert('Has aplicado al puesto:' + titulo)
+            }
+
+            return (
+                <article 
+                    className="job-listing-card"
+                    data-modalidad={data?.modalidad}
+                    data-nivel={data?.nivel}
+                    data-tecnology={data?.technology}
+                >
+                    <div>
+                        <h3>{titulo}</h3>
+                        <small>{empresa} - {ubicacion}</small>
+                        <p>{descripcion}</p>
+                    </div>                    
+                    <button onClick={handleClick} className='button-apply-job'>
+                        Aplicar
+                    </button>
+                </article>
+            )
         }
 
         function App () {
             return (
-                <div>
-                    <Saludar color="#09f" nombre="Ana" />
-                    <Saludar color="red" nombre="Omar" />
-                    <Saludar color="#000000" nombre="lUIS" />
+                <div className="jobs-listings">                    
+                    <JobCard 
+                        titulo="Desarollador/a FrontEnd React.js"
+                        empresa="Tech Solutions"
+                        ubicacion="remoto"
+                        descripcion="únete a nuestro equipo como Desarollador
+                        FrontEnd especializado en React Js. Trabaja en proyectos
+                        innovadores y colabora con un equipo dinámico"
+                    />
                 </div>
             )
         }
