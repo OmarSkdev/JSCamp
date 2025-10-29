@@ -24,9 +24,15 @@
 
         function JobCard({ data, titulo, empresa, ubicacion, descripcion}) {
 
+            const [isApplied, setIsApplied] = React.useState(false)
+
             function handleClick() {
-                alert('Has aplicado al puesto:' + titulo)
+                setIsApplied(!isApplied)
             }
+
+            const texto = isApplied ? 'Aplicado' : 'Aplicar'
+            const buttonClass = isApplied? 'is-applied' : ''
+            const isAppliedText = isApplied ? 'Si' : 'No'
 
             return (
                 <article 
@@ -37,11 +43,14 @@
                 >
                     <div>
                         <h3>{titulo}</h3>
-                        <small>{empresa} - {ubicacion}</small>
+                        <small>{empresa} - {ubicacion} - He aplicado? {isAppliedText}</small>
                         <p>{descripcion}</p>
                     </div>                    
-                    <button onClick={handleClick} className='button-apply-job'>
-                        Aplicar
+                    <button 
+                        onClick={handleClick} 
+                        className={`button-apply-job ${buttonClass}`}
+                        >
+                    {texto}
                     </button>
                 </article>
             )
