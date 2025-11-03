@@ -387,6 +387,7 @@ h3 {
    .search-bar {
     background: var(--input-bg);
     padding: .25rem .5rem;
+    position: relative;
   }
   .search-filters {
     display: flex;
