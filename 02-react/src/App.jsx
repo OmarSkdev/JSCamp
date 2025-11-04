@@ -33,17 +33,6 @@ function Footer() {
   )
 }
 
-/* function JobListings() {
-  return(
-    <Fragment>
-          <h2>Resultado de búsqueda</h2>
-          <div className="jobs-listings"></div>          
-    </Fragment>
-  )
-} */
-
-
-
 
 
 
@@ -59,16 +48,24 @@ function App() {
 
   const jobsFilteredByFiltros = jobsData.filter(job => {
     return (
-      (filtros.technology === '' || job.data.technology === filtros.technology )
+      (filtros.technology === '' || job.data.technology === filtros.technology) &&
+      (filtros.location === '' || job.data.modalidad === filtros.location)    
     )
   })
+
+  
   
 
   const jobsConTextoFiltrado = textoAFiltrar === ''
-    ? jobsFilteredByFiltros
+    
+    ? jobsFilteredByFiltros 
     : jobsFilteredByFiltros.filter(job => {
-      return job.titulo.toLowerCase().includes(textoAFiltrar.toLowerCase())
+        return job.titulo.toLowerCase().includes(textoAFiltrar.toLowerCase()) 
     })
+    
+       
+    
+  
 
   const totalPaginas = Math.ceil(jobsData.length / RESULTADOS_POR_PAG)
 
