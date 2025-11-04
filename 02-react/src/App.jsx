@@ -48,25 +48,56 @@ function Footer() {
 
 
 function App() {
+
+  const [filtros, setFiltros] = useState({
+    technology: '',
+    location:'',
+    experienceLevel:''
+  })
+  const [textoAFiltrar, setTextoAFiltrar] = useState('')
   const [actualPagina, setActualPagina ] = useState(1)
+
+  const jobsFilteredByFiltros = jobsData.filter(job => {
+    return (
+      (filtros.technology === '' || job.data.technology === filtros.technology )
+    )
+  })
+  
+
+  const jobsConTextoFiltrado = textoAFiltrar === ''
+    ? jobsFilteredByFiltros
+    : jobsFilteredByFiltros.filter(job => {
+      return job.titulo.toLowerCase().includes(textoAFiltrar.toLowerCase())
+    })
+
   const totalPaginas = Math.ceil(jobsData.length / RESULTADOS_POR_PAG)
 
-  const paginaResultados = jobsData.slice(
+  const paginaResultados = jobsConTextoFiltrado.slice(
     (actualPagina - 1) * RESULTADOS_POR_PAG, // pagina 1 -> 0, Pagina 2 -> 5, pagina -> 10
     actualPagina * RESULTADOS_POR_PAG
   )
 
   const handlePageChange = (pagina) => {
     console.log('Cambiando la página:', pagina);
-    setActualPagina(pagina)
-    
+    setActualPagina(pagina)    
   }
+
+  const handleSearch = (filtros) => {
+    setFiltros(filtros)
+    setActualPagina(1)
+  }
+
+  const handleTextFilter = (nuevoTextoToFiltrar) => {
+    setTextoAFiltrar(nuevoTextoToFiltrar)
+    setActualPagina(1)
+  }
+
   return (
     <>      
       <Header />
     
     <main >
-      <SearchFormSection />
+      <SearchFormSection onSearch={handleSearch} onTextFilter={handleTextFilter} />
 
       <section>
         <JobListings jobs={paginaResultados} />

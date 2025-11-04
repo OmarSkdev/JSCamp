@@ -1,6 +1,6 @@
 import { useId } from "react"
 
-export function SearchFormSection() {
+export function SearchFormSection({ onSearch, onTextFilter }) {
 
     const idText = useId()
     const idTechnology = useId()
@@ -20,10 +20,15 @@ export function SearchFormSection() {
             location: dataForm.get(idLocation),
             experienceLevel: dataForm.get(idExperienciaNivel)
         }
-
-        console.log(filtros);
-        
+        //console.log(filtros);
+        onSearch(filtros)    
     }
+
+    const handleTextChange = (event) => {
+        const texto = event.target.value
+        onTextFilter(texto)
+    }
+
     return (
         <form onSubmit={handleSumbit} id="empleos-search-form" role="search">
             <div className="search-bar">
@@ -36,8 +41,9 @@ export function SearchFormSection() {
                 </svg>
 
                 <input
-                    name={idText} id="empleos-search-input" required type="text"
+                    name={idText} id="empleos-search-input" type="text"
                     placeholder="Buscar trabajos, empresas o habilidades"
+                    onChange={handleTextChange}
                 />
                 <button type="submit" style={{ position:'absolute', right: '4px'}}>Buscar</button>
             </div>
