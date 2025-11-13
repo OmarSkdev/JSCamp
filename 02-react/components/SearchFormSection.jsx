@@ -1,18 +1,23 @@
-import { useId } from "react"
+import { useId, useState } from "react"
 
-export function SearchFormSection({ onSearch, onTextFilter }) {
+export function SearchFormSection({ onSearch, onTextFilter, onReset }) {
 
     const idText = useId()
     const idTechnology = useId()
     const idLocation = useId()
     const idExperienciaNivel = useId()
 
+    //Estado para saber qué campo está activo
+    const[focusedField, setFocusedField] = useState(null)
+
 
     const handleSumbit = (event) => {
+        console.log('submit')
         event.preventDefault()
-        console.log('Submit del Formulario de búsqueda')
 
-        const dataForm = new FormData(event.target)
+        //event.target !== event.currentTarget
+
+        const dataForm = new FormData(event.currentTarget)
 
         const filtros = {
             search: dataForm.get(idText),
@@ -29,9 +34,16 @@ export function SearchFormSection({ onSearch, onTextFilter }) {
         onTextFilter(texto)
     }
 
+    const handleReset = () => {
+        //Resetear el formulario
+        document.querySelector('#empleos-search-form').reset()
+        //Notificar al Padre
+        onReset()
+    }
+
     return (
-        <form onSubmit={handleSumbit} id="empleos-search-form" role="search">
-            <div className="search-bar">
+        <form onChange={handleSumbit} id="empleos-search-form" role="search">
+            <div className="search-bar" id="search-bar">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"
                     className="icon icon-tabler icons-tabler-outline icon-tabler-search">
@@ -41,11 +53,23 @@ export function SearchFormSection({ onSearch, onTextFilter }) {
                 </svg>
 
                 <input
-                    name={idText} id="empleos-search-input" type="text"
+                    name={idText} 
+                    id={idText} 
+                    type="text"
                     placeholder="Buscar trabajos, empresas o habilidades"
                     onChange={handleTextChange}
+                    onFocus={() => setFocusedField('search')}
+                    // onBlur={() => console.log('El input perdió el foco')}
+                    onBlur={() => setFocusedField(null)}
+                    style={{
+                        borderColor: focusedField === 'search' ? '#4f46e5' : '#d1d5db',
+                        outline: focusedField === 'search' ? '2px solid #4f46e5' : 'none',
+                    }}
+                    
                 />
-                <button type="submit" style={{ position:'absolute', right: '4px'}}>Buscar</button>
+                <button type="button" className="btn-secondary" onClick={handleReset}>
+                    Limpiar filtros
+                </button>
             </div>
 
             <div className="search-filters">

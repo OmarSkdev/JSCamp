@@ -252,7 +252,7 @@ form span {
 form input[type="text"] {
     flex: 1;
     background: transparent;
-    border: none;
+    border: 2px solid #d1d5db;
     outline: none;
     color: var(--text-primary);
     padding: 0.75rem 0.5rem;
@@ -396,6 +396,16 @@ h3 {
     
     
   }
+
+  .empleos-search-form.search-bar input {
+    border: 2px solid #d1d5db;
+    transition: border-color 0.2s ease;
+  }
+
+  .empleos-search-form.search-bar.input-focused {
+  border-color: #4f46e5 !important;
+  outline: 2px solid #4f46e5;
+}
 
  /*  .search-filters select {
     background-color: var(--input-bg);
