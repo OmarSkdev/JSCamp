@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 
 import { Paginacion } from "../components/Paginacion"
 import { JobListings } from "../components/JobListings"
@@ -54,8 +54,31 @@ export function SearchPage() {
 
   const handleSearch = (filtros) => {
     setFiltros(filtros)
-    setActualPagina(1)
+    setActualPagina(1)    
   }
+
+  useEffect(() =>{
+    document.title = `Resultados: ${jobsConTextoFiltrado.length}, Página ${actualPagina} -DevJobs`
+  }, [jobsConTextoFiltrado, actualPagina])
+
+
+  /* useEffect(() => {
+    //Suscripción a un envento
+    const handleResize = () => {
+      console.log('ventana redimensionada');
+      console.log(window.innerHeight, window.innerWidth);
+    }
+      window.addEventListener('resize', handleResize)
+
+    //Limpieza se ejecuta antes de desmontar o re -ejecutar
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+      
+    
+  },[]) */
+
+  
 
   const handleTextFilter = (nuevoTextoToFiltrar) => {
     setTextoAFiltrar(nuevoTextoToFiltrar)

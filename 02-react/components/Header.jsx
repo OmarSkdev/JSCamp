@@ -1,7 +1,9 @@
+import { Link } from "./Link";
+
 export function Header() {
     return (
     <header>
-        <a href='/'>
+        <Link href='/' style={{ TextDecoration: 'none'}}>
         <h1 style={{ color:'white'}}>
             <svg fill="none" stroke="currentColor" strokeLinecap="round" 
                 strokeLinejoin="round" strokeWidth="2"
@@ -11,9 +13,10 @@ export function Header() {
             </svg>
             Dev Jobs
         </h1>
-        </a>
+        </Link>
         <nav>
-            <a href="/search">Empleos</a>
+            <Link href="/search">Empleos</Link>
+            <Link href="/contact">Contacto</Link>
         </nav>  
     </header>
   )

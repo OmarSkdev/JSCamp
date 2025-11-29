@@ -5,20 +5,21 @@ import { HomePage } from "../pages/Home"
 import { SearchPage } from "../pages/Search"
 import { PaginaNoEncontrada } from "../pages/404"
 
-function App() {   
-  const pathActual = window.location.pathname
+import { Route } from "../components/Route"
+import { useRouter } from "./hooks/useRouter"
 
-  let page = <PaginaNoEncontrada />
-  if (pathActual === '/') {
-    page = <HomePage />  
-  } else if (pathActual === '/search') {
-    page = <SearchPage />
-  }
+import { Contact } from "../pages/Contact"
+
+function App() {   
+  const { pathActual } = useRouter()
+
 
   return (
     <>      
-      <Header />      
-        {page}
+      <Header />  
+      <Route path="/" component={HomePage} /> 
+      <Route path="/search" component={SearchPage}/>
+      <Route path="/contact" component={Contact} />        
     <Footer/>
     </>
   )

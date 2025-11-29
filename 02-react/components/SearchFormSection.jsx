@@ -1,26 +1,16 @@
 import { useId, useState } from "react"
 
-export function SearchFormSection({ onSearch, onTextFilter, onReset }) {
-
-    const idText = useId()
-    const idTechnology = useId()
-    const idLocation = useId()
-    const idExperienciaNivel = useId()
-
-    //Estado para saber qué campo está activo
-    const[focusedField, setFocusedField] = useState(null)
-
+const useSearchForm = ({ idTechnology, idLocation, idExperienciaNivel, onSearch, onTextFilter }) => {
+    
+    const [ searchText, setSearchText ] = useState("")
 
     const handleSumbit = (event) => {
         console.log('submit')
         event.preventDefault()
-
         //event.target !== event.currentTarget
-
         const dataForm = new FormData(event.currentTarget)
 
-        const filtros = {
-            search: dataForm.get(idText),
+        const filtros = {            
             technology: dataForm.get(idTechnology),
             location: dataForm.get(idLocation),
             experienceLevel: dataForm.get(idExperienciaNivel)
@@ -31,8 +21,32 @@ export function SearchFormSection({ onSearch, onTextFilter, onReset }) {
 
     const handleTextChange = (event) => {
         const texto = event.target.value
+        setSearchText(texto)
         onTextFilter(texto)
     }
+
+    return {
+        searchText,
+        handleSumbit,
+        handleTextChange
+    }
+}
+
+export function SearchFormSection({ onSearch, onTextFilter }) {
+
+    const idText = useId()
+    const idTechnology = useId()
+    const idLocation = useId()
+    const idExperienciaNivel = useId()
+
+    //Estado para saber qué campo está activo
+    const {
+         
+         handleSumbit, 
+         handleTextChange } 
+         = useSearchForm({ idTechnology, idLocation, idExperienciaNivel, onSearch, onTextFilter })
+
+    
 
     const handleReset = () => {
         //Resetear el formulario
@@ -40,6 +54,7 @@ export function SearchFormSection({ onSearch, onTextFilter, onReset }) {
         //Notificar al Padre
         onReset()
     }
+
 
     return (
         <form onChange={handleSumbit} id="empleos-search-form" role="search">
@@ -60,11 +75,11 @@ export function SearchFormSection({ onSearch, onTextFilter, onReset }) {
                     onChange={handleTextChange}
                     onFocus={() => setFocusedField('search')}
                     // onBlur={() => console.log('El input perdió el foco')}
-                    onBlur={() => setFocusedField(null)}
+                    /* onBlur={() => setFocusedField(null)}
                     style={{
                         borderColor: focusedField === 'search' ? '#4f46e5' : '#d1d5db',
                         outline: focusedField === 'search' ? '2px solid #4f46e5' : 'none',
-                    }}
+                    }} */
                     
                 />
                 <button type="button" className="btn-secondary" onClick={handleReset}>
