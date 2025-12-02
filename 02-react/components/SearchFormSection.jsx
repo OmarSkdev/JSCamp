@@ -1,143 +1,141 @@
-import { useId, useState } from "react"
+import { useId, useState, useRef } from "react"
 
-let timeoutID= null
 
-const useSearchForm = ({ idTechnology, idLocation, idExperienciaNivel, onSearch, onTextFilter }) => {
+const useSearchForm = ({ idTechnology, idLocation, idExperienceLevel, idText, onSearch, onTextFilter }) => {
+    const timeoutId = useRef(null)
+  const [searchText, setSearchText] = useState("")
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
     
-    const [ searchText, setSearchText ] = useState("")
-
-    const handleSumbit = (event) => {
-        console.log('submit')
-        event.preventDefault()
-        //event.target !== event.currentTarget
-        const dataForm = new FormData(event.currentTarget)
-
-        /* if (event.target.name === idText)
-        {
-            return
-        } */
-
-        const filtros = {            
-            technology: dataForm.get(idTechnology),
-            location: dataForm.get(idLocation),
-            experienceLevel: dataForm.get(idExperienciaNivel)
-        }
-        //console.log(filtros);
-        onSearch(filtros)    
+    const formData = new FormData(event.currentTarget)
+    
+    if (event.target.name === idText) {
+      return // ya lo manejamos en onChange
     }
 
-    const handleTextChange = (event) => {
-        const texto = event.target.value
-        setSearchText(texto) // actualizamos en input inmediatamente
-
-        //DEBOUNCE: cancelar el timeOut anterior
-        if (timeoutID) {
-            clearTimeout(timeoutID)
-        }        
-        timeoutID = setTimeout(() => {
-            onTextFilter(texto)
-        }, 500)
-        
+    const filters = {
+      technology: formData.get(idTechnology),
+      location: formData.get(idLocation),
+      experienceLevel: formData.get(idExperienceLevel)
     }
 
-    return {
-        searchText,
-        handleSumbit,
-        handleTextChange
+    onSearch(filters)
+  }
+
+  const handleTextChange = (event) => {
+    const text = event.target.value
+    setSearchText(text) // actualizamos el input inmediatamente
+
+    // Debounce: Cancelar el timeout anterior
+    if (timeoutId.current) {
+      clearTimeout(timeoutId.current)
     }
+
+    timeoutId.current = setTimeout(() => {
+      onTextFilter(text)
+    }, 500)
+  }
+
+  return {
+    searchText,
+    handleSubmit,
+    handleTextChange
+  }
 }
 
-export function SearchFormSection({ onSearch, onTextFilter }) {
-
+export function SearchFormSection({ onTextFilter, onSearch, initialText }) {
     const idText = useId()
     const idTechnology = useId()
     const idLocation = useId()
-    const idExperienciaNivel = useId()
+    const idExperienceLevel = useId()
 
-    //Estado para saber qué campo está activo
+    const inputRef = useRef()
+
     const {
-         
-         handleSumbit, 
-         handleTextChange } 
-         = useSearchForm({ idTechnology, idLocation, idExperienciaNivel, onSearch, onTextFilter })
+        handleSubmit,
+        handleTextChange
+    } = useSearchForm({ idTechnology, idLocation, idExperienceLevel, idText, onSearch, onTextFilter })
 
-    
+    const handleClearInput = (event) => {
+    event.preventDefault()
 
-    const handleReset = () => {
-        //Resetear el formulario
-        document.querySelector('#empleos-search-form').reset()
-        //Notificar al Padre
-        onReset()
+    inputRef.current.value = ""
+    onTextFilter("")
+  
     }
 
 
-    return (
-        <form onChange={handleSumbit} id="empleos-search-form" role="search">
-            <div className="search-bar" id="search-bar">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"
-                    className="icon icon-tabler icons-tabler-outline icon-tabler-search">
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-                    <path d="M21 21l-6 -6" />
-                </svg>
+return (
+    <section className="jobs-search">
+      <h1>Encuentra tu próximo trabajo</h1>
+      <p>Explora miles de oportunidades en el sector tecnológico.</p>
 
-                <input
-                    name={idText} 
-                    id={idText} 
-                    type="text"
-                    placeholder="Buscar trabajos, empresas o habilidades"
-                    onChange={handleTextChange}
-                    // onFocus={() => setFocusedField('search')}
-                    // onBlur={() => console.log('El input perdió el foco')}
-                    /* onBlur={() => setFocusedField(null)}
-                    style={{
-                        borderColor: focusedField === 'search' ? '#4f46e5' : '#d1d5db',
-                        outline: focusedField === 'search' ? '2px solid #4f46e5' : 'none',
-                    }} */
-                    
-                />
-                {/* <button type="button" className="btn-secondary" onClick={handleReset}>
-                    Limpiar filtros
-                </button> */}
-            </div>
+      <form onChange={handleSubmit} id="empleos-search-form" role="search">
 
-            <div className="search-filters">
-                <select name={idTechnology} id="filter-technology">
-                    <option value="">Tecnología</option>
-                    <optgroup label="Tecnologías populares">
-                        <option value="javascript">JavaScript</option>
-                        <option value="python">Python</option>
-                        <option value="react">React</option>
-                        <option value="nodejs">Node.js</option>
-                    </optgroup>
-                    <option value="java">Java</option>
-                    <hr />
-                    <option value="csharp">C#</option>
-                    <option value="c">C</option>
-                    <option value="c++">C++</option>
-                    <hr />
-                    <option value="ruby">Ruby</option>
-                    <option value="php">PHP</option>
-                </select>
+      <button onClick={handleClearInput}>Limpiar Input</button>
 
-                <select name={idLocation} id="filter-location">
-                    <option value="">Ubicación</option>
-                    <option value="remoto">Remoto</option>
-                    <option value="cdmx">Ciudad de México</option>
-                    <option value="guadalajara">Guadalajara</option>
-                    <option value="monterrey">Monterrey</option>
-                    <option value="barcelona">Barcelona</option>
-                </select>
+        <div className="search-bar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"
+            className="icon icon-tabler icons-tabler-outline icon-tabler-search">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+            <path d="M21 21l-6 -6" />
+          </svg>
+          
+          <input
+            ref={inputRef}
+            name={idText} id="empleos-search-input" type="text"
+            placeholder="Buscar trabajos, empresas o habilidades"
+            onChange={handleTextChange}
+            defaultValue={initialText}
+          />
 
-                <select name={idExperienciaNivel} id="filter-experience-level">
-                    <option value="">Nivel de experiencia</option>
-                    <option value="junior">Junior</option>
-                    <option value="mid">Mid-level</option>
-                    <option value="senior">Senior</option>
-                    <option value="lead">Lead</option>
-                </select>
-            </div>
-        </form>
-    )
+          <button onClick={handleClearInput}>
+           ✖︎
+          </button>
+        </div>
+
+        <div className="search-filters">
+          <select name={idTechnology} id="filter-technology">
+            <option value="">Tecnología</option>
+            <optgroup label="Tecnologías populares">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="react">React</option>
+              <option value="nodejs">Node.js</option>
+            </optgroup>
+            <option value="java">Java</option>
+            <hr />
+            <option value="csharp">C#</option>
+            <option value="c">C</option>
+            <option value="c++">C++</option>
+            <hr />
+            <option value="ruby">Ruby</option>
+            <option value="php">PHP</option>
+          </select>
+
+          <select name={idLocation} id="filter-location">
+            <option value="">Ubicación</option>
+            <option value="remoto">Remoto</option>
+            <option value="cdmx">Ciudad de México</option>
+            <option value="guadalajara">Guadalajara</option>
+            <option value="monterrey">Monterrey</option>
+            <option value="barcelona">Barcelona</option>
+          </select>
+
+          <select name={idExperienceLevel} id="filter-experience-level">
+            <option value="">Nivel de experiencia</option>
+            <option value="junior">Junior</option>
+            <option value="mid">Mid-level</option>
+            <option value="senior">Senior</option>
+            <option value="lead">Lead</option>
+          </select>
+        </div>
+      </form>
+
+      <span id="filter-selected-value"></span>
+    </section>
+  )
 }
