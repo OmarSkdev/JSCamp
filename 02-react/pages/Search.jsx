@@ -2,16 +2,11 @@ import { Fragment, useEffect, useState } from "react"
 
 import { Paginacion } from "../components/Paginacion"
 import { JobListings } from "../components/JobListings"
-import jobsData from "../src/data.json"
 import { SearchFormSection } from "../components/SearchFormSection"
-
 
 const RESULTADOS_POR_PAG = 4
 
-
-
-export function SearchPage() {
-
+const useFilters = () => {
   const [filtros, setFiltros] = useState({
     //search:'',
     technology: '',
@@ -21,31 +16,47 @@ export function SearchPage() {
   const [textoAFiltrar, setTextoAFiltrar] = useState('')
   const [actualPagina, setActualPagina ] = useState(1)
 
-  const jobsFilteredByFiltros = jobsData.filter(job => {
-    return (
-      (filtros.technology === '' || job.data.technology === filtros.technology) &&
-      (filtros.location === '' || job.data.modalidad === filtros.location)    
-    )
-  })  
+  const [jobs, setJobs] = useState([])
+  const [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true)  
 
-   
+  useEffect(() => {
+    async function fetchJobs() {
+      try {
+        setLoading(true)
 
-  const jobsConTextoFiltrado = textoAFiltrar === ''
-    
-    ? jobsFilteredByFiltros 
-    : jobsFilteredByFiltros.filter(job => {
-        return job.titulo.toLowerCase().includes(textoAFiltrar.toLowerCase()) 
-    })
-    
-  const totalResult = jobsConTextoFiltrado.length    
-  
+        const params = new URLSearchParams()
+        if (textoAFiltrar) params.append('text', textoAFiltrar)
+        if (filtros.technology) params.append('technology', filtros.technology)
+        if (filtros.location) params.append('location', filtros.location)
+        if (filtros.experienceLevel) params.append('nivel', filtros.experienceLevel)
 
-  const totalPaginas = Math.ceil(jobsData.length / RESULTADOS_POR_PAG)
+        const offset = (actualPagina - 1) * RESULTADOS_POR_PAG
+        params.append('limit', RESULTADOS_POR_PAG)
+        params.append('offset', offset)
+        
+        const queryParams = params.toString()
 
-  const paginaResultados = jobsConTextoFiltrado.slice(
+        const respuesta = await fetch(`https://jscamp-api.vercel.app/api/jobs?${queryParams}`)
+        const json = await respuesta.json()
+        setJobs(json.data)
+        setTotal(json.total)
+
+      } catch (error) {
+        console.error('Error fetching jobs:', error)      
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchJobs()
+  }, [filtros, textoAFiltrar, actualPagina])
+
+  const totalPaginas = Math.ceil(total / RESULTADOS_POR_PAG)
+
+  /* const paginaResultados = jobsConTextoFiltrado.slice(
     (actualPagina - 1) * RESULTADOS_POR_PAG, // pagina 1 -> 0, Pagina 2 -> 5, pagina -> 10
     actualPagina * RESULTADOS_POR_PAG
-  )
+  ) */
 
   const handlePageChange = (pagina) => {
     console.log('Cambiando la página:', pagina);
@@ -56,30 +67,7 @@ export function SearchPage() {
     setFiltros(filtros)
     setActualPagina(1)    
   }
-
-  useEffect(() =>{
-    document.title = `Resultados: ${jobsConTextoFiltrado.length}, Página ${actualPagina} -DevJobs`
-  }, [jobsConTextoFiltrado, actualPagina])
-
-
-  /* useEffect(() => {
-    //Suscripción a un envento
-    const handleResize = () => {
-      console.log('ventana redimensionada');
-      console.log(window.innerHeight, window.innerWidth);
-    }
-      window.addEventListener('resize', handleResize)
-
-    //Limpieza se ejecuta antes de desmontar o re -ejecutar
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-      
-    
-  },[]) */
-
   
-
   const handleTextFilter = (nuevoTextoToFiltrar) => {
     setTextoAFiltrar(nuevoTextoToFiltrar)
     setActualPagina(1)
@@ -95,20 +83,64 @@ export function SearchPage() {
     setActualPagina(1)
   }
 
+  return {
+    jobs,
+    // paginaResultados,
+    total,
+    totalPaginas,
+    actualPagina,
+    handlePageChange,
+    handleSearch,
+    handleTextFilter,
+    handleReset    
+  }
+}
+
+export function SearchPage() {
+
+  const {
+    jobs,
+    total,
+    loading,
+    jobsConTextoFiltrado,
+    paginaResultados,
+    totalPaginas,
+    actualPagina,
+    handlePageChange,
+    handleSearch,
+    handleTextFilter,
+    handleReset
+    
+  } = useFilters()
+
+  const titulo = loading
+  ? `Cargando... - DevJobs`
+  : `Resultados: ${total}, Página ${actualPagina} -DevJobs` 
+
+  
+
   return (
     <>    
     <main >
-      <SearchFormSection onSearch={handleSearch} onTextFilter={handleTextFilter} onReset={handleReset} />
+      <title>{titulo}</title>
+      <SearchFormSection 
+      onSearch={handleSearch} 
+      onTextFilter={handleTextFilter} 
+      onReset={handleReset} />
 
       {/* Contador resultados*/}
-      <div className="resultados-sumario">
+      {/* <div className="resultados-sumario">
         <p>
             Se encontraron <strong>{totalResult}</strong>trabajos
             {textoAFiltrar && ` para "${textoAFiltrar}"`}
         </p>
-      </div>
+      </div> */}
       <section>
-        <JobListings jobs={paginaResultados} />
+        <h2 style={{textAlign:'center'}}>Resultados de Búsqueda</h2>
+        {
+          loading ? <p>Cargando empleos ...</p>
+          : <JobListings jobs={jobs} />
+        }        
         <Paginacion paginaActual={actualPagina} totalPaginas={totalPaginas} 
           onPageChange={handlePageChange}         
         />
@@ -117,5 +149,4 @@ export function SearchPage() {
     </>
   )
 }
-
 

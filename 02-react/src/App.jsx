@@ -19,7 +19,7 @@ function App() {
       <Header />  
       <Route path="/" component={HomePage} /> 
       <Route path="/search" component={SearchPage}/>
-      <Route path="/contact" component={Contact} />        
+      {/* <Route path="/contact" component={Contact} />         */}
     <Footer/>
     </>
   )

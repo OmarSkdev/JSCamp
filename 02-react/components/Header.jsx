@@ -16,7 +16,7 @@ export function Header() {
         </Link>
         <nav>
             <Link href="/search">Empleos</Link>
-            <Link href="/contact">Contacto</Link>
+            <a href="/search">Sin SPA</a>
         </nav>  
     </header>
   )

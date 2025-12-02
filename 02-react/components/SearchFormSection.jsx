@@ -1,5 +1,7 @@
 import { useId, useState } from "react"
 
+let timeoutID= null
+
 const useSearchForm = ({ idTechnology, idLocation, idExperienciaNivel, onSearch, onTextFilter }) => {
     
     const [ searchText, setSearchText ] = useState("")
@@ -9,6 +11,11 @@ const useSearchForm = ({ idTechnology, idLocation, idExperienciaNivel, onSearch,
         event.preventDefault()
         //event.target !== event.currentTarget
         const dataForm = new FormData(event.currentTarget)
+
+        /* if (event.target.name === idText)
+        {
+            return
+        } */
 
         const filtros = {            
             technology: dataForm.get(idTechnology),
@@ -21,8 +28,16 @@ const useSearchForm = ({ idTechnology, idLocation, idExperienciaNivel, onSearch,
 
     const handleTextChange = (event) => {
         const texto = event.target.value
-        setSearchText(texto)
-        onTextFilter(texto)
+        setSearchText(texto) // actualizamos en input inmediatamente
+
+        //DEBOUNCE: cancelar el timeOut anterior
+        if (timeoutID) {
+            clearTimeout(timeoutID)
+        }        
+        timeoutID = setTimeout(() => {
+            onTextFilter(texto)
+        }, 500)
+        
     }
 
     return {
@@ -73,7 +88,7 @@ export function SearchFormSection({ onSearch, onTextFilter }) {
                     type="text"
                     placeholder="Buscar trabajos, empresas o habilidades"
                     onChange={handleTextChange}
-                    onFocus={() => setFocusedField('search')}
+                    // onFocus={() => setFocusedField('search')}
                     // onBlur={() => console.log('El input perdió el foco')}
                     /* onBlur={() => setFocusedField(null)}
                     style={{
@@ -82,9 +97,9 @@ export function SearchFormSection({ onSearch, onTextFilter }) {
                     }} */
                     
                 />
-                <button type="button" className="btn-secondary" onClick={handleReset}>
+                {/* <button type="button" className="btn-secondary" onClick={handleReset}>
                     Limpiar filtros
-                </button>
+                </button> */}
             </div>
 
             <div className="search-filters">
