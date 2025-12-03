@@ -1,24 +1,36 @@
-import { Fragment, useEffect, useState } from "react"
+import { useEffect, useState} from "react"
 
 import { Paginacion } from "../components/Paginacion"
 import { JobListings } from "../components/JobListings"
 import { SearchFormSection } from "../components/SearchFormSection"
+import { useRouter } from "../src/hooks/useRouter"
 
 const RESULTADOS_POR_PAG = 4
 
 const useFilters = () => {
-  const [filtros, setFiltros] = useState({
-    //search:'',
-    technology: '',
-    location:'',
-    experienceLevel:''
+  const [filtros, setFiltros] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    return {
+      technology: params.get('technology') || '',
+      location: params.get('type') || '',
+      experienceLevel: params.get('level') || ''
+    }
   })
-  const [textoAFiltrar, setTextoAFiltrar] = useState('')
-  const [actualPagina, setActualPagina ] = useState(1)
+  const [textoAFiltrar, setTextoAFiltrar] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    return params.get('text') || ''
+  })
+  const [actualPagina, setActualPagina ] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    const page = Number(params.get('page'))
+    return Number.isNaN(page) ? page : 1
+  })
 
   const [jobs, setJobs] = useState([])
   const [total, setTotal] = useState(0)
-  const [loading, setLoading] = useState(true)  
+  const [loading, setLoading] = useState(true)
+
+  const { navegarA } = useRouter()
 
   useEffect(() => {
     async function fetchJobs() {
@@ -50,6 +62,24 @@ const useFilters = () => {
     }
     fetchJobs()
   }, [filtros, textoAFiltrar, actualPagina])
+
+  useEffect(() => {
+    const params = new URLSearchParams()
+
+    if (textoAFiltrar) params.append('text', textoAFiltrar)
+    if (filtros.technology) params.append('technology', filtros.technology)
+    if (filtros.location) params.append('location', filtros.location)
+    if (filtros.experienceLevel) params.append('nivel', filtros.experienceLevel)
+
+    if (actualPagina > 1) params.append('page', actualPagina)
+
+    const newUrl = params.toString()
+      ? `${window.location.pathname}?${params.toString()}`
+      : window.location.pathname
+
+    navegarA(newUrl)
+
+  }, [filtros, actualPagina, textoAFiltrar, navegarA])
 
   const totalPaginas = Math.ceil(total / RESULTADOS_POR_PAG)
 
@@ -89,6 +119,7 @@ const useFilters = () => {
     total,
     totalPaginas,
     actualPagina,
+    textoAFiltrar,
     handlePageChange,
     handleSearch,
     handleTextFilter,
@@ -106,6 +137,7 @@ export function SearchPage() {
     paginaResultados,
     totalPaginas,
     actualPagina,
+    textoAFiltrar,
     handlePageChange,
     handleSearch,
     handleTextFilter,
@@ -124,6 +156,7 @@ export function SearchPage() {
     <main >
       <title>{titulo}</title>
       <SearchFormSection 
+      initialText={textoAFiltrar}
       onSearch={handleSearch} 
       onTextFilter={handleTextFilter} 
       onReset={handleReset} />

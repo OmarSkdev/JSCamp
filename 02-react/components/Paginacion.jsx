@@ -19,6 +19,12 @@ export function Paginacion({ paginaActual= 1, totalPaginas=10, onPageChange}) {
         }
     }
 
+    const buildPageUrl = (page) => {
+        const url = new URL(window.location)
+        url.searchParams.set('pagina', page)
+        return `${url.pathname}?${url.searchParams.toString()}`
+    }
+
     const manejoNextClick = (evento) => {
         evento.preventDefault()
         if (isLastPage === false)
@@ -35,7 +41,7 @@ export function Paginacion({ paginaActual= 1, totalPaginas=10, onPageChange}) {
     return (
           <nav className={estilos.pagination}>
             
-                    <button href="#" style={stylePrevButton} onClick={manejoPrevClick}>
+                    <button href={buildPageUrl(paginaActual - 1)} style={stylePrevButton} onClick={manejoPrevClick}>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                         strokeLinecap="round" strokeLinejoin="round">
                         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -46,7 +52,8 @@ export function Paginacion({ paginaActual= 1, totalPaginas=10, onPageChange}) {
             
             {pages.map(pagina => (
                 <a key={pagina}
-                href="#"
+                 data-page={pagina}
+                 href={buildPageUrl(pagina)}
                  className={paginaActual === pagina? estilos.isActive : ''}
                  onClick={(evento) => manejoCambioPagina(evento, pagina)}
                 >
@@ -54,7 +61,7 @@ export function Paginacion({ paginaActual= 1, totalPaginas=10, onPageChange}) {
                 </a>                 
             ))}
             
-                <a href="#" style={styleNextButton} onClick={manejoNextClick}>
+                <a href={buildPageUrl(paginaActual + 1)} style={styleNextButton} onClick={manejoNextClick}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
                     strokeLinecap="round" strokeLinejoin="round"
                     className="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right">
