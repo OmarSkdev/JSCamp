@@ -11,6 +11,7 @@ import { PaginaNoEncontrada } from "../pages/404"
 import { useRouter } from "./hooks/useRouter"
 
 import { Contact } from "../pages/Contact"
+import { DetallesTrabajo } from '../pages/DetallesTrabajo'
 
 function App() {   
   const { pathActual } = useRouter()
@@ -23,6 +24,7 @@ function App() {
           <Route path="/" element={<HomePage />} /> 
           <Route path="/search" element={<SearchPage />}/>
           <Route path="*" element={<PaginaNoEncontrada />}/>
+          <Route path='/trabajos/:jobId' element={<DetallesTrabajo />}/>
       </Routes>
       
       {/* <Route path="/contact" component={Contact} />         */}
