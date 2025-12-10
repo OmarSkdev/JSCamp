@@ -1,17 +1,11 @@
-import { useRouter } from "../src/hooks/useRouter"
+import { Link as NavLink } from "react-router-dom"
 
 export function Link({href, children, ...restDeProps }) {
 
-    const { navegarA } = useRouter()
-
-    const handleClick = (event) => {
-        event.preventDefault()
-        navegarA(href)
-
-    }
+    
  return(
-    <a href={href} {...restDeProps} onClick={handleClick}>
+    <NavLink to={href} {...restDeProps}>
         {children}
-    </a>
+    </NavLink>
  )
 }

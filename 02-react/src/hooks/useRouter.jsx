@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from 'react-router-dom';
 
 export function useRouter() {
-    const [pathActual, setPathActual] = useState(window.location.pathname)
+    // const [pathActual, setPathActual] = useState(window.location.pathname)
+    const navegar = useNavigate()
+    const ubicacion = useLocation()
 
-    useEffect(() => {
+  /*   useEffect(() => {
         const manejoCambioUbicacion = () => {
           setPathActual(window.location.pathname)
         }
@@ -14,15 +17,16 @@ export function useRouter() {
         window.removeEventListener('popstate', manejoCambioUbicacion);      
         }   
       
-      }, [])
+    }, []) */
 
       function navegarA(path) {
-        window.history.pushState({}, '', path)
-        window.dispatchEvent(new PopStateEvent('popstate'))
+        /* window.history.pushState({}, '', path)
+        window.dispatchEvent(new PopStateEvent('popstate')) */
+        navegar(path)
       }
 
       return {
-        pathActual,
+        pathActual: ubicacion.pathname,
         navegarA
       }
     
