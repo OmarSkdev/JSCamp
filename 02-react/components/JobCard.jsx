@@ -1,4 +1,6 @@
 import { useState } from "react"
+import { Link } from "./Link"
+import styles from "./JobCard.module.css"
 
 export function JobCard( {job} ) {
 
@@ -19,11 +21,20 @@ export function JobCard( {job} ) {
             data-technology={job.data.technology}
         >
          <div>
-            <h3>{job.titulo}</h3>
+            <h3>
+                <Link href={`/trabajos/${job.id}`} className={styles.title}>
+                    {job.titulo}
+                </Link>
+            </h3>
             <small>{job.empresa} | {job.ubicacion}</small>
             <p>{job.descripcion}</p>
          </div>
-         <button className={botonClasses} onClick={manejoApplyClick}>{botonTexto}</button>
+         <div className={styles.actions}>
+            <Link href={`/trabajos/${job.id}`} className={styles.detalles}>
+                Ver detalles
+            </Link>
+            <button className={botonClasses} onClick={manejoApplyClick}>{botonTexto}</button>
+         </div>
         </article>
     )
 }
