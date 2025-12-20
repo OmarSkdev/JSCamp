@@ -1,6 +1,6 @@
 import { useRouter } from '../src/hooks/useRouter.jsx'
 
-export function HomePage() {
+export default function HomePage() {
     const { navegarA } = useRouter()
     const handleSearch = (event) => {
         event.preventDefault()
