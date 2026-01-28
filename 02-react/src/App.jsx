@@ -20,7 +20,7 @@ function App() {
             <Route path="/" element={<HomePage />} /> 
             <Route path="/search" element={<SearchPage />}/>
             <Route path="*" element={<PaginaNoEncontrada />}/>
-            <Route path='/trabajos/:jobId' element={<DetallesTrabajo />}/>
+            <Route path="/trabajos/:jobId" element={<DetallesTrabajo />}/>
           </Routes>
       </Suspense>
     

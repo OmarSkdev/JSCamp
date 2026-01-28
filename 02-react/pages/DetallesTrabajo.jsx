@@ -23,7 +23,7 @@ function JobSection({ title, content }) {
     )
 }
 
-export function DetallesTrabajo() {
+  function DetallesTrabajo() {
     const { jobId } = useParams()
     const navegar = useNavigate()
 
@@ -105,3 +105,5 @@ export function DetallesTrabajo() {
         </div>
     )
 }
+
+export default DetallesTrabajo;
