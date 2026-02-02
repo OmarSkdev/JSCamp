@@ -1,10 +1,10 @@
 import { NavLink } from "react-router";
 import { Link } from "./Link";
-import { useContext } from "react";
-import { AuthContext } from "../src/context/AuthContext.jsx"
+
+import { useAuth } from "../src/context/AuthContext";
 
 export function Header() {
-    const { isLoggedIn, login, logout } = useContext(AuthContext)
+    const { isLoggedIn, login, logout } = useAuth()
     return (
     <header>
         <Link href='/' style={{ TextDecoration: 'none'}}>
@@ -30,7 +30,7 @@ export function Header() {
 }
 
 const HeaderUserBoton = () => {
-    const { isLoggedIn, login, logout } = useContext(AuthContext)
+    const { isLoggedIn, login, logout } = useAuth()
 
     return isLoggedIn
         ? <button onClick={logout}>Cerrar Sesión</button>

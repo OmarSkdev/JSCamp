@@ -5,7 +5,7 @@ import snarkdown from 'snarkdown'
 
 import styles from '../pages/Detalle.module.css'
 
-import { AuthContext } from "../src/context/AuthContext"
+import { useAuth } from "../src/context/AuthContext"
 
 function JobSection({ title, content }) {
     const html = snarkdown(content)
@@ -60,7 +60,7 @@ function DetallePageHeader ({ job }) {
 }
 
 function DetalleAplicarBoton() {
-    const { isLoggedIn } = useContext(AuthContext)
+    const { isLoggedIn } = useAuth()
     return (
         <button disabled={!isLoggedIn} className={styles.applyButton}>
             {isLoggedIn ? "Aplicar ahora" : "Iniciar sesión para aplicar"}

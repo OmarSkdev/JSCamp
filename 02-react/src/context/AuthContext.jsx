@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 export const AuthContext = createContext();
 
@@ -22,4 +22,14 @@ export function AuthProvider ({ children }) {
     return <AuthContext value={value}>
         {children}
     </AuthContext>
+}
+
+export function useAuth() {
+    const context = useContext(AuthContext)
+
+    if (context === undefined) {
+        throw new Error('useAuth debe ser usado dentro de un Provider')
+    }
+
+    return context
 }
