@@ -6,6 +6,6 @@ export const useAuthStore = create((set) => ({
 
     //Acciones
     login: () => set({ isLoggedIn: true}),
-    login: () => set({ isLoggedIn: false})
+    logout: () => set({ isLoggedIn: false})
 
 }))

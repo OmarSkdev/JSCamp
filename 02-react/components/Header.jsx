@@ -1,11 +1,10 @@
 import { NavLink } from "react-router";
 import { Link } from "./Link";
 
-import { useAuth } from "../src/context/AuthContext";
 import { useAuthStore } from "../src/store/authStore";
 
 export function Header() {
-    const { isLoggedIn, login, logout } = useAuth()
+    const { isLoggedIn, login, logout } = useAuthStore()
     return (
     <header>
         <Link href='/' style={{ TextDecoration: 'none'}}>
