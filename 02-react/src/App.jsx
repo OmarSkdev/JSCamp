@@ -10,11 +10,11 @@ const SearchPage = lazy(() => import('../pages/Search.jsx'))
 const PaginaNoEncontrada = lazy(() => import('../pages/404.jsx'))
 const DetallesTrabajo = lazy(() => import('../pages/DetallesTrabajo.jsx'))
 
-function App() {     
-
+function App() {  
+  
   return (
     <>      
-      <Header />
+      <Header  />
       <Suspense>
           <Routes>
             <Route path="/" element={<HomePage />} /> 

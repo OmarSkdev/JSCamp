@@ -6,6 +6,7 @@ import { Paginacion } from "../components/Paginacion"
 import { JobListings } from "../components/JobListings"
 import { SearchFormSection } from "../components/SearchFormSection"
 import { useRouter } from "../src/hooks/useRouter"
+import styles from "../pages/Search.module.css"
 
 const RESULTADOS_POR_PAG = 4
 
@@ -167,7 +168,7 @@ export default function SearchPage() {
             {textoAFiltrar && ` para "${textoAFiltrar}"`}
         </p>
       </div> */}
-      <section>
+      <section className={styles.searchResults}>
         <h2 style={{textAlign:'center'}}>Resultados de Búsqueda</h2>
         {
           loading ? <p>Cargando empleos ...</p>

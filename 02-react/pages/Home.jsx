@@ -1,4 +1,5 @@
 import { useRouter } from '../src/hooks/useRouter.jsx'
+import styles from '../pages/Home.module.css'
 
 export default function HomePage() {
     const { navegarA } = useRouter()
@@ -39,7 +40,7 @@ export default function HomePage() {
                     </div>                  
                 </form>
             </section>
-            <section>
+            <section className={styles.section}>
             <header>
                 <h2>¿Por qué Dev Jobs?</h2>
                 <p>DevJobs es la principal plataforma de búsqueda de empleo para desarrolladores. Conectamos a los mejores

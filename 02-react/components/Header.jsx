@@ -1,7 +1,10 @@
 import { NavLink } from "react-router";
 import { Link } from "./Link";
+import { useContext } from "react";
+import { AuthContext } from "../src/context/AuthContext.jsx"
 
 export function Header() {
+    const { isLoggedIn, login, logout } = useContext(AuthContext)
     return (
     <header>
         <Link href='/' style={{ TextDecoration: 'none'}}>
@@ -19,7 +22,17 @@ export function Header() {
             <NavLink
                 className={({isActive}) => isActive ? 'nav-link-active' : ''}
                 to="/search">Empleos</NavLink>
-        </nav>  
+        </nav>
+
+        <HeaderUserBoton />
     </header>
   )
+}
+
+const HeaderUserBoton = () => {
+    const { isLoggedIn, login, logout } = useContext(AuthContext)
+
+    return isLoggedIn
+        ? <button onClick={logout}>Cerrar Sesión</button>
+        : <button onClick={login}>Iniciar Sesión</button>
 }

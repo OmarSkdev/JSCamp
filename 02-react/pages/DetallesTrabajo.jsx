@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router"
 import { Link } from "../components/Link"
 import snarkdown from 'snarkdown'
 
 import styles from '../pages/Detalle.module.css'
+
+import { AuthContext } from "../src/context/AuthContext"
 
 function JobSection({ title, content }) {
     const html = snarkdown(content)
@@ -22,6 +24,50 @@ function JobSection({ title, content }) {
         </section>        
     )
 }
+
+function DetailPageBreadCrumb ({ job }) {
+    return (
+        <div className={styles.container}>
+            <nav className={styles.breadcrumb}>
+                <Link
+                    href="/search"
+                    className={styles.breadcrumbButton}
+                >
+                    Empleos
+                </Link>
+                <span className={styles.breadcrumbSeparator}>/</span>
+                <span className={styles.breadcrumbCurrent}>{job.titulo}</span>
+            </nav>
+
+        </div>
+    )
+}
+
+function DetallePageHeader ({ job }) {
+    return (
+        <>
+        <header className={styles.header}>
+            <h1 className={styles.title}>
+                {job.titulo}
+            </h1>
+            <p className={styles.meta}>
+                {job.empresa} · {job.ubicacion}
+            </p>
+        </header>
+        <DetalleAplicarBoton />
+        </>
+    )
+}
+
+function DetalleAplicarBoton() {
+    const { isLoggedIn } = useContext(AuthContext)
+    return (
+        <button disabled={!isLoggedIn} className={styles.applyButton}>
+            {isLoggedIn ? "Aplicar ahora" : "Iniciar sesión para aplicar"}
+        </button>
+    )
+}
+
 
   function DetallesTrabajo() {
     const { jobId } = useParams()
@@ -72,29 +118,11 @@ function JobSection({ title, content }) {
     
     return (
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1rem'}}>
-            <div className={styles.container}>
-                <nav className={styles.breadcrumb}>
-                    <Link
-                        href='/search'
-                        className={styles.breadcrumbButton}
-                    >
-                        Empleos
-                    </Link>
-                    <span className={styles.breadcrumbSeparator}>/</span>
-                    <span className={styles.breadcrumbTitle}>{job.titulo}</span>
-                </nav>
-            </div>
+            <DetailPageBreadCrumb job={job} />
+            <DetallePageHeader job={job} />
 
-            <header className={styles.header}>
-                <h1 className={styles.title}>
-                    {job.titulo}
-                </h1>                
-                    <p className={styles.meta}>
-                        {job.empresa}  {job.ubicacion}
-                    </p>
-                    
-                </header>
-                <button className={styles.applyButton}>Aplicar a esta oferta</button>
+            
+           
 
                 <JobSection title="Descripción del puesto" content={job.content.description}/>
                 <JobSection title="Responsabilidades" content={job.content.responsibilities} />
