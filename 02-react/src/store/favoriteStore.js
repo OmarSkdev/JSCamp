@@ -1,3 +1,5 @@
+import { create } from "zustand"
+
 export const useFavoritesStore = create((set, get) => ({
     // Estado
     favorites: [],
@@ -13,7 +15,7 @@ export const useFavoritesStore = create((set, get) => ({
 
     removeFavorite: (jobID) => {
         set((state) => ({
-            favorites : state.favorites.filters((id) => id !== jobID)
+            favorites: state.favorites.filter((id) => id !== jobID)
         }))
     },
     
@@ -25,5 +27,7 @@ export const useFavoritesStore = create((set, get) => ({
         const { addFavorite, removeFavorite, isFavorite } = get()
         const isFav = isFavorite(jobID)
         isFav ? removeFavorite(jobID) : addFavorite(jobID)
-    }
+    },
+
+    countFavorites: () => get().favorites.length
 }))

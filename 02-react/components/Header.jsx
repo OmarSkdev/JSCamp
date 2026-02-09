@@ -2,9 +2,13 @@ import { NavLink } from "react-router";
 import { Link } from "./Link";
 
 import { useAuthStore } from "../src/store/authStore";
+import { useFavoritesStore } from "../src/store/favoriteStore";
 
 export function Header() {
-    const { isLoggedIn, login, logout } = useAuthStore()
+    const { countFavorites } = useFavoritesStore()
+    const { isLoggedIn } = useAuthStore()
+
+    const numeroOfFavorites = countFavorites()
     return (
     <header>
         <Link href='/' style={{ TextDecoration: 'none'}}>
@@ -22,6 +26,16 @@ export function Header() {
             <NavLink
                 className={({isActive}) => isActive ? 'nav-link-active' : ''}
                 to="/search">Empleos</NavLink>
+                {
+                    isLoggedIn && (
+                        <NavLink
+                            className={({ isActive }) => isActive ? 'nav-link-active' : ''}
+                            to='/perfil'
+                        >
+                            Perfil ❤️ {numeroOfFavorites}
+                        </NavLink>
+                    )
+                }
         </nav>
 
         <HeaderUserBoton />

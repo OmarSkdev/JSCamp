@@ -6,6 +6,7 @@ import snarkdown from 'snarkdown'
 import styles from '../pages/Detalle.module.css'
 
 import { useAuthStore } from "../src/store/authStore"
+import { useFavoritesStore } from "../src/store/favoriteStore"
 
 function JobSection({ title, content }) {
     const html = snarkdown(content)
@@ -55,6 +56,7 @@ function DetallePageHeader ({ job }) {
             </p>
         </header>
         <DetalleAplicarBoton />
+        <DetalleBotonFavorito jobId={job.id}/>
         </>
     )
 }
@@ -64,6 +66,19 @@ function DetalleAplicarBoton() {
     return (
         <button disabled={!isLoggedIn} className={styles.applyButton}>
             {isLoggedIn ? "Aplicar ahora" : "Iniciar sesión para aplicar"}
+        </button>
+    )
+}
+
+function DetalleBotonFavorito( {jobId} ) {
+    const { isFavorite, toogleFavorite } = useFavoritesStore()
+
+    return (
+        <button
+            onClick={() => toogleFavorite(jobId)}
+            aria-label={isFavorite(jobId) ? 'Remover de Favoritos' : 'Agregar a favoritos'}
+        >
+            {isFavorite(jobId) ? '❤️' : '🤍'}
         </button>
     )
 }
