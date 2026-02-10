@@ -1,0 +1,13 @@
+import { Navigate } from 'react-router-dom'
+import { useAuthStore } from "../src/store/authStore";
+
+export function ProtectedRouter({ children, redirectTo = "/login" }) {
+    const { isLoggedIn } = useAuthStore()
+
+    if (!isLoggedIn) {
+        return <Navigate to={redirectTo} replace />
+    }
+
+    return children
+}
+ 
