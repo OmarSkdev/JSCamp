@@ -1,0 +1,20 @@
+import os from 'node:os'
+import ms from 'ms'
+
+console.log('Sistema:', os.type());
+console.log('Plataforma:', os.platform());
+console.log('Arquitectura', os.arch());
+
+console.log('Memoria total:', (os.totalmem() / 1024 / 1024 / 1024).toFixed(2), 'GB')
+console.log('Memoria libre:', (os.freemem() / 1024 / 1024 / 1024).toFixed(2), 'GB')
+console.log('Home:', os.homedir())
+console.log('Uptime:', os.uptime(), 'segundos')
+
+// Convertimos el uptime (segundos) a milisegundos
+const uptimeInMs = os.uptime() * 1000
+
+// Formato Corto
+console.log('Uptime corto:', ms(uptimeInMs));
+
+// Formato largo
+console.log('Uptime largo:', ms(uptimeInMs, { long: true })) // Ejemplo: "1 day"
