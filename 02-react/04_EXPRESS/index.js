@@ -6,21 +6,7 @@ import { DEFAULTS } from './config.js'
 const PORT = process.env.PORT ?? DEFAULTS.PORT
 const app = express()
 
-const ACCEPTED_ORIGINS = [
-    'http://localhost:3000',
-    'http://localhost:5173'
-]
 
-// Habilitamos CORS para todos los orígenes
-app.use(cors({
-    origin: (origin, callback) => {
-        if (ACCEPTED_ORIGINS.includes(origin)) {
-            return callback(null, true)
-        } 
-        return callback(new Error('Origen no permitido por CORS'))
-    }
-}
-)
 
 // Registramos el middleware globalmente
 app.use(express.json()) // Middleware para parsear JSON en el cuerpo de las solicitudes 
