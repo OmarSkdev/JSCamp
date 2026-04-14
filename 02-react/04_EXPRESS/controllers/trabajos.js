@@ -42,6 +42,16 @@ export class TrabajosController {
         return res.json(trabajoActualizado)
     }
 
+    static async actualizarParcial(req, res) {
+        const { id } = req.params
+        const { titulo, empresa, ubicacion, data } = req.body
+        const trabajoActualizado = await ModeloTrabajo.actualizarParcial(id, { titulo, empresa, ubicacion, data })          
+        if (!trabajoActualizado) {
+            return res.status(404).json({ error: 'Trabajo no encontrado' })
+        }
+        return res.json(trabajoActualizado)
+    }
+    
     static async eliminar(req, res) {
         const { id } = req.params
         const trabajoEliminado = await ModeloTrabajo.eliminar(id)   
